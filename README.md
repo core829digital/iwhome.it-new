@@ -4,16 +4,40 @@ Nuova landing one-page per **IW Home** (showroom di Reggio Emilia — *Materiali
 
 ## Stack
 
-- HTML + CSS + JavaScript vanilla, **zero dipendenze e zero build**.
+- HTML + CSS + JavaScript, **zero build**: si pubblica così com'è.
+- Motion: [GSAP 3.13](https://gsap.com) (ScrollTrigger, SplitText — licenza standard gratuita) e
+  [Lenis 1.3](https://lenis.darkroom.engineering) (MIT) per lo smooth scroll, inclusi in `assets/vendor/`
+  (nessuna dipendenza da CDN esterni).
 - Font: Kanit (titoli) + Nunito (testi), via Google Fonts — gli stessi del sito attuale.
 - Immagini ottimizzate in WebP (`assets/img/`).
+
+## Animazioni e interazioni
+
+Preloader con contatore · smooth scroll · cursore personalizzato (desktop) · pulsanti magnetici ·
+titoli animati lettera per lettera e riga per riga · parallax al movimento del mouse nella hero ·
+parallax delle immagini allo scroll · marquee guidato dalla velocità di scroll · manifesto che si
+illumina parola per parola · card servizi impilate (desktop) · galleria showroom orizzontale bloccata
+allo scroll (desktop) e a scorrimento su mobile · linea del processo disegnata dallo scroll ·
+FAQ animate · badge rotante nella CTA finale · footer con wordmark animato · barra contatti fissa su mobile.
+
+Accessibilità: con *riduci movimento* attivo nel sistema operativo tutte le animazioni vengono
+disattivate; senza JavaScript il sito resta completamente leggibile.
+
+## Marketing e misurazione
+
+- Struttura da landing ad alta conversione: promessa → vantaggi → prova sociale → FAQ → CTA finale.
+- Dati strutturati Schema.org `HomeAndConstructionBusiness` + `FAQPage`.
+- Ogni pulsante/CTA ha un attributo `data-track`: i click vengono inviati a `window.dataLayer`
+  (evento `cta_click`, invio form `generate_lead`). Basta installare Google Tag Manager / GA4
+  per misurare le conversioni, senza toccare il codice.
 
 ## Struttura
 
 ```
 index.html            # pagina unica
 assets/css/styles.css # design tokens + layout + animazioni
-assets/js/main.js     # header, menu mobile, reveal on scroll, contatori, lightbox, mappa, form
+assets/js/main.js     # motion (GSAP/Lenis), menu, FAQ, lightbox, mappa, form, tracking
+assets/vendor/        # gsap, ScrollTrigger, SplitText, lenis (minificati)
 assets/img/           # logo, foto showroom, loghi partner, favicon, og-image
 ```
 
@@ -44,4 +68,6 @@ crea un endpoint (es. Formspree) e inseriscilo nell'attributo `data-endpoint` de
 
 - Pagine **Privacy** e **Cookie**: i link puntano ancora a quelle del sito attuale (`iwhome.it/privacy-policy/`, `iwhome.it/cookie/`).
 - **P.IVA / ragione sociale** nel footer (obbligatoria per legge sui siti aziendali italiani).
-- Verifica con il cliente delle categorie mostrate (marquee, galleria, select del form) e dei numeri (2K+ progetti, 20+ team, 300+ clienti, 4.5/5).
+- Verifica con il cliente delle categorie mostrate (marquee, galleria, scelte del form) e dei numeri (2K+ progetti, 20+ team, 300+ clienti, 4.5/5).
+- Recensioni reali dei clienti (es. Google) da aggiungere come testimonianze: oggi non ce ne sono e non vanno inventate.
+- Foto in alta risoluzione: le foto della galleria del sito attuale sono a 480px.

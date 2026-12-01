@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IW Home — Materiali. Design. Casa. | Showroom a Reggio Emilia</title>
-  <meta name="description" content="IW Home è lo showroom di Reggio Emilia specializzato in infissi su misura e arredamento per la casa. Dalla scelta dei materiali al design, fino a realizzazione e installazione.">
+  <title>IW Home | Infissi su misura e arredamento a Reggio Emilia</title>
+  <meta name="description" content="Showroom IW Home a Reggio Emilia: infissi su misura, arredobagno, pavimenti, porte e arredamento. Dalla scelta dei materiali al montaggio finale. Richiedi un preventivo.">
   <meta name="theme-color" content="#131616">
   <link rel="canonical" href="https://iwhome.it/">
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="IW Home">
@@ -29,32 +28,72 @@
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/photos/img1-g.webp" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('iw-intro') === '1'; } catch (e) {}
+      if (!rm && !seen) d.classList.add('has-intro');
+    })(document.documentElement);
+  </script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "IW Home",
-    "slogan": "Materiali. Design. Casa.",
-    "description": "Showroom di Reggio Emilia specializzato in infissi su misura e arredamento per la casa.",
-    "url": "https://iwhome.it/",
-    "logo": "https://iwhome.it/assets/img/icon.png",
-    "image": "https://iwhome.it/assets/img/og-image.jpg",
-    "telephone": "+39 340 292 1052",
-    "email": "info@iwhome.it",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Montefiorino 10/E",
-      "addressLocality": "Reggio Emilia",
-      "addressRegion": "RE",
-      "addressCountry": "IT"
-    }
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://iwhome.it/#business",
+        "name": "IW Home",
+        "slogan": "Materiali. Design. Casa.",
+        "description": "Showroom di Reggio Emilia specializzato in infissi su misura e arredamento per la casa.",
+        "url": "https://iwhome.it/",
+        "logo": "https://iwhome.it/assets/img/icon.png",
+        "image": "https://iwhome.it/assets/img/og-image.jpg",
+        "telephone": "+39 340 292 1052",
+        "email": "info@iwhome.it",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Montefiorino 10/E",
+          "addressLocality": "Reggio Emilia",
+          "addressRegion": "RE",
+          "addressCountry": "IT"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Di cosa si occupa IW Home?", "acceptedAnswer": { "@type": "Answer", "text": "IW Home è un'azienda di Reggio Emilia specializzata in infissi su misura e arredamento per la casa. Nel nostro showroom trovi soluzioni per bagno, pavimenti e rivestimenti, porte e infissi." } },
+          { "@type": "Question", "name": "Seguite anche la realizzazione e l'installazione?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Dalla scelta dei materiali al design su misura, fino alla realizzazione e all'installazione: ti seguiamo in ogni fase del progetto, dal primo schizzo al montaggio finale." } },
+          { "@type": "Question", "name": "Posso vedere materiali e finiture dal vivo?", "acceptedAnswer": { "@type": "Answer", "text": "Certo: lo showroom IW Home si trova in Via Montefiorino 10/E a Reggio Emilia. Contattaci per organizzare la visita e trovare la persona giusta ad accoglierti." } },
+          { "@type": "Question", "name": "Quanto costa un progetto?", "acceptedAnswer": { "@type": "Answer", "text": "Ogni progetto è su misura, quindi anche il preventivo lo è: dipende da materiali, dimensioni e finiture. Raccontaci cosa hai in mente e prepariamo una proposta dedicata, senza impegno." } },
+          { "@type": "Question", "name": "Come si parte?", "acceptedAnswer": { "@type": "Answer", "text": "Con un briefing: ci racconti le tue idee tramite il modulo, al telefono o su WhatsApp, e capiamo insieme cosa vuoi realizzare. Poi progettiamo, realizziamo e ti consegniamo uno spazio finito, pronto da vivere." } }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/img/icon.png" alt="" width="256" height="256">
+      <div class="loader__meta">
+        <span class="loader__word">Materiali</span>
+        <span class="loader__word">Design</span>
+        <span class="loader__word">Casa</span>
+      </div>
+      <span class="loader__count">0</span>
+    </div>
+    <span class="loader__bar"></span>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- ============ HEADER ============ -->
@@ -66,13 +105,15 @@
 
       <nav class="nav" id="nav" aria-label="Navigazione principale">
         <ul class="nav__list">
-          <li><a href="#chi-siamo">Chi siamo</a></li>
-          <li><a href="#servizi">Servizi</a></li>
-          <li><a href="#showroom">Showroom</a></li>
-          <li><a href="#processo">Processo</a></li>
-          <li><a href="#contatti">Contatti</a></li>
+          <li><a class="roll" href="#chi-siamo"><span data-text="Chi siamo">Chi siamo</span></a></li>
+          <li><a class="roll" href="#servizi"><span data-text="Servizi">Servizi</span></a></li>
+          <li><a class="roll" href="#showroom"><span data-text="Showroom">Showroom</span></a></li>
+          <li><a class="roll" href="#processo"><span data-text="Processo">Processo</span></a></li>
+          <li><a class="roll" href="#faq"><span data-text="FAQ">FAQ</span></a></li>
+          <li><a class="roll" href="#contatti"><span data-text="Contatti">Contatti</span></a></li>
         </ul>
-        <a class="btn btn--light nav__cta" href="#contatti">Richiedi preventivo</a>
+        <a class="btn btn--light nav__cta" href="#contatti" data-magnetic data-track="cta_header">Richiedi preventivo</a>
+        <p class="nav__foot">Via Montefiorino 10/E · Reggio Emilia<br><a href="tel:+393402921052">+39 340 292 1052</a></p>
       </nav>
 
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Apri il menu">
@@ -87,179 +128,262 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow eyebrow--light" data-reveal>Showroom · Reggio Emilia</p>
+          <p class="eyebrow eyebrow--light hero__eyebrow">Showroom · Reggio Emilia</p>
           <h1 class="hero__title" id="hero-title">
-            <span class="line"><span>Materiali.</span></span>
-            <span class="line"><span>Design.</span></span>
-            <span class="line"><span class="accent">Casa.</span></span>
+            <span class="hero__line">Materiali.</span>
+            <span class="hero__line">Design.</span>
+            <span class="hero__line accent">Casa.</span>
           </h1>
-          <p class="hero__lead" data-reveal style="--d:.55s">
-            Tu ci dici come, noi realizziamo il progetto. Infissi su misura e arredamento per la casa,
-            dalla scelta dei materiali al montaggio finale.
+          <p class="hero__lead">
+            Infissi su misura e arredamento per la casa. Tu ci dici come vuoi vivere i tuoi spazi,
+            noi li trasformiamo in realtà: dal primo schizzo al montaggio finale.
           </p>
-          <div class="hero__actions" data-reveal style="--d:.7s">
-            <a class="btn btn--light" href="#contatti">Richiedi un preventivo <span class="btn__arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost-light" href="#servizi">Scopri i servizi</a>
+          <div class="hero__actions">
+            <a class="btn btn--light btn--lg" href="#contatti" data-magnetic data-track="cta_hero">Richiedi un preventivo <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost-light btn--lg" href="#showroom" data-magnetic>Scopri lo showroom</a>
           </div>
-          <div class="rating rating--light" data-reveal style="--d:.85s">
-            <img src="assets/img/avatar.png" alt="" width="180" height="55">
-            <div>
-              <div class="stars" aria-hidden="true">★★★★<span class="stars__half">★</span></div>
-              <p><strong>4.5/5</strong> · Approvato dai clienti</p>
+          <div class="hero__proof">
+            <div class="rating">
+              <img src="assets/img/avatar.png" alt="" width="180" height="55">
+              <div>
+                <div class="stars" aria-hidden="true">★★★★<span class="stars__half">★</span></div>
+                <p><strong>4.5/5</strong> · Approvato dai clienti</p>
+              </div>
             </div>
+            <span class="hero__sep" aria-hidden="true"></span>
+            <p class="hero__note"><strong>2K+</strong> progetti sviluppati</p>
           </div>
         </div>
 
-        <div class="hero__media" aria-hidden="false">
-          <figure class="hero__img hero__img--main" data-parallax="-0.06">
-            <img src="assets/img/photos/img1-g.webp" srcset="assets/img/photos/img1-g-640.webp 640w, assets/img/photos/img1-g.webp 1024w" sizes="(max-width: 900px) 92vw, 42vw" alt="Ambiente bagno nello showroom IW Home con specchio tondo e lavabo sospeso" width="1024" height="1024" fetchpriority="high">
-          </figure>
-          <figure class="hero__img hero__img--float" data-parallax="0.08">
-            <img src="assets/img/gallery/gallery-10.webp" alt="Facciata dello showroom IW Home illuminata di sera" width="480" height="515" loading="lazy">
-          </figure>
-          <div class="hero__badge" data-parallax="0.04">
-            <span class="hero__badge-num">2K+</span>
-            <span class="hero__badge-txt">progetti<br>realizzati</span>
+        <div class="hero__media">
+          <div class="hero__layer" data-depth="0.6">
+            <figure class="hero__img hero__img--main">
+              <img src="assets/img/photos/img1-g.webp" srcset="assets/img/photos/img1-g-640.webp 640w, assets/img/photos/img1-g.webp 1024w" sizes="(max-width: 900px) 92vw, 42vw" alt="Ambiente bagno nello showroom IW Home con specchio tondo e lavabo sospeso" width="1024" height="1024" fetchpriority="high">
+            </figure>
+          </div>
+          <div class="hero__layer hero__layer--float" data-depth="1.4">
+            <figure class="hero__img hero__img--float">
+              <img src="assets/img/gallery/gallery-10.webp" alt="Facciata dello showroom IW Home illuminata di sera" width="480" height="515">
+            </figure>
+          </div>
+          <div class="hero__layer hero__layer--badge" data-depth="2.2">
+            <div class="hero__badge">
+              <span class="hero__badge-dot" aria-hidden="true"></span>
+              <span class="hero__badge-txt">Showroom aperto a<br><strong>Reggio Emilia</strong></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <a class="scroll-cue" href="#chi-siamo" aria-label="Scorri alla sezione Chi siamo">
+      <a class="scroll-cue" href="#manifesto" aria-label="Scorri verso il basso">
         <span>Scroll</span><i aria-hidden="true"></i>
       </a>
     </section>
 
     <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-label="I nostri ambiti">
-      <div class="marquee__track">
-        <ul class="marquee__group">
-          <li>Infissi su misura</li><li>Arredobagno</li><li>Pavimenti e rivestimenti</li><li>Porte interne</li><li>Arredamento</li><li>Progettazione</li><li>Installazione</li>
-        </ul>
-        <ul class="marquee__group" aria-hidden="true">
-          <li>Infissi su misura</li><li>Arredobagno</li><li>Pavimenti e rivestimenti</li><li>Porte interne</li><li>Arredamento</li><li>Progettazione</li><li>Installazione</li>
-        </ul>
+    <div class="marquee" aria-label="I nostri ambiti: infissi su misura, arredobagno, pavimenti e rivestimenti, porte interne, arredamento, progettazione, installazione">
+      <div class="marquee__row" data-dir="-1" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Infissi su misura</span><span>Arredobagno</span><span>Pavimenti e rivestimenti</span><span>Porte interne</span><span>Arredamento</span><span>Progettazione</span><span>Installazione</span>
+          <span>Infissi su misura</span><span>Arredobagno</span><span>Pavimenti e rivestimenti</span><span>Porte interne</span><span>Arredamento</span><span>Progettazione</span><span>Installazione</span>
+        </div>
       </div>
     </div>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto" id="manifesto" aria-label="Il nostro approccio">
+      <div class="container">
+        <p class="eyebrow">Il nostro approccio</p>
+        <p class="manifesto__text">
+          Tu ci dici come vuoi vivere
+          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-11.webp" alt="" width="480" height="515" loading="lazy"></span>
+          i tuoi spazi, noi li trasformiamo in realtà. Ambienti che uniscono stile
+          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-5.webp" alt="" width="480" height="515" loading="lazy"></span>
+          e comfort, pensati per durare nel tempo
+          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-9.webp" alt="" width="480" height="515" loading="lazy"></span>
+          e adattarsi al tuo modo di vivere.
+        </p>
+      </div>
+    </section>
 
     <!-- ============ CHI SIAMO ============ -->
     <section class="section about" id="chi-siamo" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__media" data-reveal="clip">
-          <img src="assets/img/photos/img2-g.webp" srcset="assets/img/photos/img2-g-640.webp 640w, assets/img/photos/img2-g.webp 1024w" sizes="(max-width: 900px) 92vw, 40vw" alt="Lastre in gres effetto pietra esposte nello showroom" width="1024" height="1024" loading="lazy">
-          <span class="about__tag">Reggio Emilia</span>
+        <div class="about__media" data-clip>
+          <img data-speed src="assets/img/photos/img2-g.webp" srcset="assets/img/photos/img2-g-640.webp 640w, assets/img/photos/img2-g.webp 1024w" sizes="(max-width: 900px) 92vw, 40vw" alt="Lastre in gres effetto pietra esposte nello showroom" width="1024" height="1024" loading="lazy">
+          <span class="about__tag">Dal primo schizzo al montaggio</span>
         </div>
 
         <div class="about__copy">
-          <p class="eyebrow" data-reveal>Su di noi</p>
-          <h2 class="h2" id="about-title" data-reveal style="--d:.08s">Arredamento è la nostra parola d'ordine.</h2>
-          <p class="lead" data-reveal style="--d:.16s">
-            Tu ci dici come vuoi vivere <em>i tuoi spazi</em>, noi li trasformiamo in <em>realtà</em>.
+          <p class="eyebrow" data-fade>Su di noi</p>
+          <h2 class="h2" id="about-title" data-split>Arredamento è la nostra parola d'ordine.</h2>
+          <p class="lead" data-fade>
+            Siamo un'azienda di <strong>Reggio Emilia</strong> specializzata in infissi su misura e arredamento per la casa.
           </p>
-          <p data-reveal style="--d:.22s">
-            Siamo un'azienda di <strong>Reggio Emilia</strong> specializzata in infissi su misura e arredamento per la casa,
-            nata dall'unione tra passione artigianale, estetica contemporanea e attenzione per la funzionalità.
-            Progettiamo e realizziamo ambienti che uniscono stile e comfort, con soluzioni pensate per durare nel tempo
-            e adattarsi perfettamente al tuo modo di vivere.
-          </p>
-          <p data-reveal style="--d:.28s">
-            Dal primo schizzo al montaggio finale, <strong>IW Home</strong> è il tuo partner per dare vita alla casa che hai sempre immaginato.
+          <p data-fade>
+            Nasciamo dall'unione tra passione artigianale, estetica contemporanea e attenzione per la funzionalità.
+            Offriamo un servizio completo che unisce scelta dei materiali, studio del design e realizzazione del progetto:
+            un equilibrio perfetto tra creatività e praticità.
           </p>
 
           <dl class="stats">
-            <div class="stat" data-reveal style="--d:.1s">
+            <div class="stat" data-fade>
               <dt>Progetti sviluppati</dt>
-              <dd><span data-count="2">0</span>K+</dd>
+              <dd><span data-count="2">2</span>K+</dd>
             </div>
-            <div class="stat" data-reveal style="--d:.2s">
+            <div class="stat" data-fade>
               <dt>Membri del team</dt>
-              <dd><span data-count="20">0</span>+</dd>
+              <dd><span data-count="20">20</span>+</dd>
             </div>
-            <div class="stat" data-reveal style="--d:.3s">
+            <div class="stat" data-fade>
               <dt>Clienti</dt>
-              <dd><span data-count="300">0</span>+</dd>
+              <dd><span data-count="300">300</span>+</dd>
             </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- ============ SERVIZI ============ -->
-    <section class="section services" id="servizi" aria-labelledby="services-title">
+    <!-- ============ PERCHÉ IW HOME ============ -->
+    <section class="section values" aria-labelledby="values-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-reveal>Servizi</p>
-            <h2 class="h2" id="services-title" data-reveal style="--d:.08s">Ogni progetto è un mix di creatività e praticità.</h2>
+            <p class="eyebrow" data-fade>Perché IW Home</p>
+            <h2 class="h2" id="values-title" data-split>Un solo partner per tutta la casa.</h2>
           </div>
-          <p class="section-head__text" data-reveal style="--d:.16s">
-            Dalla scelta dei materiali al design su misura, fino alla <strong>realizzazione</strong> e <strong>installazione</strong>:
-            ti seguiamo in ogni fase del progetto per creare spazi funzionali, eleganti e pensati per durare.
+          <p class="section-head__text" data-fade>
+            Niente fornitori da coordinare, niente sorprese a metà lavori. Ti seguiamo in ogni fase del progetto
+            per creare spazi funzionali, eleganti e pensati per durare.
           </p>
         </div>
 
-        <div class="cards">
-          <article class="card" data-reveal style="--d:.05s">
-            <div class="card__media">
-              <img src="assets/img/gallery/gallery-4.webp" alt="Esposizione di pavimenti e rivestimenti" width="480" height="515" loading="lazy">
+        <ul class="values__grid" role="list">
+          <li class="value" data-tilt data-fade>
+            <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40V20L24 7l18 13v20"/><path d="M18 40V27h12v13"/></svg>
+            <h3>Dal progetto al montaggio</h3>
+            <p>Scelta dei materiali, design, realizzazione e installazione: un unico interlocutore, dall'idea alle chiavi in mano.</p>
+          </li>
+          <li class="value" data-tilt data-fade>
+            <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L40 8"/><path d="M14 40H8v-6"/><path d="M18 30l4 4M24 24l4 4M30 18l4 4"/></svg>
+            <h3>Davvero su misura</h3>
+            <p>Progettiamo partendo da come vuoi vivere i tuoi spazi: soluzioni su misura in linea con il tuo stile.</p>
+          </li>
+          <li class="value" data-tilt data-fade>
+            <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="14" height="14"/><rect x="26" y="8" width="14" height="14"/><rect x="8" y="26" width="14" height="14"/><rect x="26" y="26" width="14" height="14"/></svg>
+            <h3>Materiali che durano</h3>
+            <p>Selezioniamo materiali resistenti e di qualità, curando ogni dettaglio per durata, bellezza e funzionalità.</p>
+          </li>
+          <li class="value" data-tilt data-fade>
+            <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s14-12.5 14-24a14 14 0 1 0-28 0c0 11.5 14 24 14 24z"/><circle cx="24" cy="18" r="5"/></svg>
+            <h3>Uno showroom da vivere</h3>
+            <p>In Via Montefiorino a Reggio Emilia: ambienti reali per toccare con mano materiali e finiture prima di scegliere.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVIZI (stacking cards) ============ -->
+    <section class="section services" id="servizi" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <div>
+            <p class="eyebrow eyebrow--light" data-fade>Servizi</p>
+            <h2 class="h2" id="services-title" data-split>Ogni progetto è un mix di creatività e praticità.</h2>
+          </div>
+          <p class="section-head__text" data-fade>
+            Dalla scelta dei materiali al design su misura, fino alla realizzazione e installazione.
+          </p>
+        </div>
+
+        <div class="stack">
+          <article class="stack__card">
+            <div class="stack__body">
+              <span class="stack__num">01 / 03</span>
+              <h3 class="stack__title">Materiali</h3>
+              <p class="stack__text">Selezioniamo materiali resistenti e di qualità, curando ogni dettaglio per garantire durata, bellezza e funzionalità.</p>
+              <ul class="stack__list" role="list">
+                <li>Pavimenti e rivestimenti</li>
+                <li>Superfici e finiture</li>
+                <li>Infissi e porte</li>
+              </ul>
+              <a class="link-arrow" href="#contatti" data-track="cta_service_materiali">Parliamone <span aria-hidden="true">→</span></a>
             </div>
-            <div class="card__body">
-              <span class="card__num">01</span>
-              <h3 class="card__title">Materiali</h3>
-              <p>Selezioniamo materiali resistenti e di qualità, curando ogni dettaglio per garantire durata, bellezza e funzionalità.</p>
-            </div>
+            <figure class="stack__media" data-cursor="Contattaci">
+              <img data-speed src="assets/img/photos/img2-g.webp" alt="Lastre in gres effetto pietra" width="1024" height="1024" loading="lazy">
+            </figure>
           </article>
 
-          <article class="card" data-reveal style="--d:.15s">
-            <div class="card__media">
-              <img src="assets/img/photos/img3-g-640.webp" alt="Dettaglio di rubinetteria e lavabo di design" width="640" height="640" loading="lazy">
+          <article class="stack__card">
+            <div class="stack__body">
+              <span class="stack__num">02 / 03</span>
+              <h3 class="stack__title">Design</h3>
+              <p class="stack__text">Progettiamo soluzioni su misura dove estetica e praticità si incontrano, sempre in linea con il tuo stile.</p>
+              <ul class="stack__list" role="list">
+                <li>Progettazione su misura</li>
+                <li>Arredobagno</li>
+                <li>Arredamento</li>
+              </ul>
+              <a class="link-arrow" href="#contatti" data-track="cta_service_design">Progettiamo insieme <span aria-hidden="true">→</span></a>
             </div>
-            <div class="card__body">
-              <span class="card__num">02</span>
-              <h3 class="card__title">Design</h3>
-              <p>Progettiamo soluzioni su misura dove estetica e praticità si incontrano, sempre in linea con il tuo stile.</p>
-            </div>
+            <figure class="stack__media">
+              <img data-speed src="assets/img/photos/img3-g.webp" alt="Dettaglio di rubinetteria oro e lavabo in vetro" width="1024" height="1024" loading="lazy">
+            </figure>
           </article>
 
-          <article class="card" data-reveal style="--d:.25s">
-            <div class="card__media">
-              <img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding in un ambiente bagno accogliente" width="480" height="515" loading="lazy">
+          <article class="stack__card">
+            <div class="stack__body">
+              <span class="stack__num">03 / 03</span>
+              <h3 class="stack__title">Casa</h3>
+              <p class="stack__text">È il tuo spazio, il tuo rifugio. La rendiamo accogliente, armoniosa e fatta per rispecchiarti davvero.</p>
+              <ul class="stack__list" role="list">
+                <li>Realizzazione</li>
+                <li>Installazione</li>
+                <li>Consegna chiavi in mano</li>
+              </ul>
+              <a class="link-arrow" href="#contatti" data-track="cta_service_casa">Inizia il tuo progetto <span aria-hidden="true">→</span></a>
             </div>
-            <div class="card__body">
-              <span class="card__num">03</span>
-              <h3 class="card__title">Casa</h3>
-              <p>È il tuo spazio, il tuo rifugio. La rendiamo accogliente, armoniosa e fatta per rispecchiarti davvero.</p>
+            <div class="stack__media stack__media--mosaic">
+              <img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding con parete verde" width="480" height="515" loading="lazy">
+              <img src="assets/img/gallery/gallery-1.webp" alt="Bagno con sanitari color cipria" width="480" height="515" loading="lazy">
+              <img src="assets/img/gallery/gallery-7.webp" alt="Ambiente bagno con vasca e sanitari sospesi" width="480" height="515" loading="lazy">
+              <img src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno" width="480" height="515" loading="lazy">
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SHOWROOM / GALLERY ============ -->
-    <section class="section showroom" id="showroom" aria-labelledby="showroom-title">
-      <div class="container">
-        <div class="section-head section-head--light">
+    <!-- ============ SHOWROOM (horizontal) ============ -->
+    <section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="showroom__pin">
+        <div class="container showroom__head">
           <div>
-            <p class="eyebrow eyebrow--light" data-reveal>Lo showroom</p>
-            <h2 class="h2" id="showroom-title" data-reveal style="--d:.08s">Vieni a toccare con mano i nostri ambienti.</h2>
+            <p class="eyebrow" data-fade>Lo showroom</p>
+            <h2 class="h2" id="showroom-title" data-split>Vieni a toccare con mano i nostri ambienti.</h2>
           </div>
-          <p class="section-head__text" data-reveal style="--d:.16s">
-            Bagni, superfici, porte, infissi: nel nostro showroom di Via Montefiorino trovi soluzioni reali, già composte,
-            per immaginare la tua casa prima ancora di iniziare.
-          </p>
+          <div class="showroom__meta">
+            <span class="showroom__count"><b>01</b> / 11</span>
+            <span class="showroom__bar"><i></i></span>
+          </div>
         </div>
 
-        <ul class="gallery" role="list">
-          <li class="gallery__item g-tall" data-reveal><button type="button" data-lightbox="0"><img src="assets/img/gallery/gallery-1.webp" alt="Composizione bagno con sanitari color cipria e carta da parati botanica" width="480" height="515" loading="lazy"><span>Arredobagno</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.05s"><button type="button" data-lightbox="1"><img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding con parete verde stabilizzata" width="480" height="515" loading="lazy"><span>Vasche</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.1s"><button type="button" data-lightbox="2"><img src="assets/img/gallery/gallery-4.webp" alt="Area esposizione pavimenti e rivestimenti" width="480" height="515" loading="lazy"><span>Superfici</span></button></li>
-          <li class="gallery__item g-wide" data-reveal><button type="button" data-lightbox="3"><img src="assets/img/gallery/gallery-10.webp" alt="Ingresso dello showroom IW Home di sera" width="480" height="515" loading="lazy"><span>Il nostro showroom</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.05s"><button type="button" data-lightbox="4"><img src="assets/img/gallery/gallery-5.webp" alt="Lavabo in vetro con rubinetteria oro" width="480" height="515" loading="lazy"><span>Lavabi</span></button></li>
-          <li class="gallery__item g-tall" data-reveal style="--d:.1s"><button type="button" data-lightbox="5"><img src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno e specchio retroilluminato" width="480" height="515" loading="lazy"><span>Mobili bagno</span></button></li>
-          <li class="gallery__item" data-reveal><button type="button" data-lightbox="6"><img src="assets/img/gallery/gallery-6.webp" alt="Esposizione di porte interne" width="480" height="515" loading="lazy"><span>Porte</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.05s"><button type="button" data-lightbox="7"><img src="assets/img/gallery/gallery-11.webp" alt="Infissi in legno e in colore scuro a confronto" width="480" height="515" loading="lazy"><span>Infissi</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.1s"><button type="button" data-lightbox="8"><img src="assets/img/gallery/gallery-2.webp" alt="Scaffalature con complementi d'arredo e accessori" width="480" height="515" loading="lazy"><span>Complementi</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.15s"><button type="button" data-lightbox="9"><img src="assets/img/gallery/gallery-7.webp" alt="Ambiente bagno con vasca e sanitari sospesi" width="480" height="515" loading="lazy"><span>Ambienti</span></button></li>
-          <li class="gallery__item" data-reveal style="--d:.2s"><button type="button" data-lightbox="10"><img src="assets/img/gallery/gallery-8.webp" alt="Vasca idromassaggio in esposizione" width="480" height="515" loading="lazy"><span>Idromassaggio</span></button></li>
+        <ul class="hscroll" role="list">
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-10.webp" alt="Ingresso dello showroom IW Home di sera" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Il nostro showroom</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-1.webp" alt="Composizione bagno con sanitari color cipria e carta da parati botanica" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Arredobagno</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding con parete verde stabilizzata" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Vasche</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-4.webp" alt="Area esposizione pavimenti e rivestimenti" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Superfici</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-5.webp" alt="Lavabo in vetro con rubinetteria oro" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Lavabi</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno e specchio retroilluminato" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Mobili bagno</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-6.webp" alt="Esposizione di porte interne" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Porte</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-11.webp" alt="Infissi in legno e in colore scuro a confronto" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Infissi</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-2.webp" alt="Scaffalature con complementi d'arredo e accessori" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Complementi</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-7.webp" alt="Ambiente bagno con vasca e sanitari sospesi" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Ambienti</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-8.webp" alt="Vasca idromassaggio in esposizione" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Idromassaggio</span></button></li>
+          <li class="hscroll__end">
+            <p>Vuoi vederli dal vivo?</p>
+            <a class="btn btn--dark btn--lg" href="#contatti" data-magnetic data-track="cta_showroom">Organizza una visita <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </li>
         </ul>
       </div>
     </section>
@@ -269,28 +393,29 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-reveal>Processo</p>
-            <h2 class="h2" id="process-title" data-reveal style="--d:.08s">Tre passi, un solo interlocutore.</h2>
+            <p class="eyebrow" data-fade>Processo</p>
+            <h2 class="h2" id="process-title" data-split>Tre passi, un solo interlocutore.</h2>
           </div>
-          <p class="section-head__text" data-reveal style="--d:.16s">
-            Ti seguiamo in ogni fase: dall'idea iniziale fino alla consegna di uno spazio finito, pronto da vivere.
+          <p class="section-head__text" data-fade>
+            Dall'idea iniziale fino alla consegna di uno spazio finito, pronto da vivere. Sempre con la stessa squadra al tuo fianco.
           </p>
         </div>
 
-        <ol class="steps" data-reveal="line">
-          <li class="step" data-reveal style="--d:.1s">
+        <ol class="steps">
+          <li class="steps__line" aria-hidden="true"><span></span></li>
+          <li class="step">
             <span class="step__dot" aria-hidden="true"></span>
             <span class="step__num">01</span>
             <h3 class="step__title">Briefing</h3>
             <p>Parliamo delle tue idee e capiamo insieme cosa vuoi realizzare.</p>
           </li>
-          <li class="step" data-reveal style="--d:.25s">
+          <li class="step">
             <span class="step__dot" aria-hidden="true"></span>
             <span class="step__num">02</span>
             <h3 class="step__title">Sviluppo</h3>
             <p>Progettiamo e realizziamo su misura, con cura e precisione.</p>
           </li>
-          <li class="step" data-reveal style="--d:.4s">
+          <li class="step">
             <span class="step__dot" aria-hidden="true"></span>
             <span class="step__num">03</span>
             <h3 class="step__title">Consegna</h3>
@@ -303,12 +428,66 @@
     <!-- ============ PARTNER ============ -->
     <section class="partners" aria-labelledby="partners-title">
       <div class="container partners__inner">
-        <p class="eyebrow" id="partners-title" data-reveal>Partner di fiducia</p>
+        <p class="eyebrow" id="partners-title">Partner di fiducia</p>
         <ul class="partners__list" role="list">
-          <li data-reveal style="--d:.05s"><img src="assets/img/partners/winex-infissi.png" alt="Winex Infissi" width="255" height="98" loading="lazy"></li>
-          <li data-reveal style="--d:.12s"><img src="assets/img/partners/stelbi.png" alt="Stelbi Weiss-Stern" width="255" height="98" loading="lazy"></li>
-          <li data-reveal style="--d:.19s"><img src="assets/img/partners/immedial-work.png" alt="Immedial Work — edilizia chiavi in mano" width="255" height="98" loading="lazy"></li>
+          <li><img src="assets/img/partners/winex-infissi.png" alt="Winex Infissi" width="255" height="98" loading="lazy"></li>
+          <li><img src="assets/img/partners/stelbi.png" alt="Stelbi Weiss-Stern" width="255" height="98" loading="lazy"></li>
+          <li><img src="assets/img/partners/immedial-work.png" alt="Immedial Work — edilizia chiavi in mano" width="255" height="98" loading="lazy"></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="eyebrow" data-fade>Domande frequenti</p>
+          <h2 class="h2" id="faq-title" data-split>Tutto quello che vuoi sapere prima di iniziare.</h2>
+          <p class="faq__more" data-fade>Non trovi la risposta? <a href="https://wa.me/393402921052?text=Ciao%20IW%20Home%2C%20avrei%20una%20domanda." target="_blank" rel="noopener" data-track="cta_faq_whatsapp">Scrivici su WhatsApp</a></p>
+        </div>
+
+        <div class="faq__list">
+          <div class="faq__item" data-fade>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Di cosa si occupa IW Home?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>Siamo un'azienda di Reggio Emilia specializzata in infissi su misura e arredamento per la casa. Nel nostro showroom trovi soluzioni per bagno, pavimenti e rivestimenti, porte e infissi.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Seguite anche la realizzazione e l'installazione?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>Sì. Dalla scelta dei materiali al design su misura, fino alla realizzazione e all'installazione: ti seguiamo in ogni fase del progetto, dal primo schizzo al montaggio finale.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Posso vedere materiali e finiture dal vivo?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>Certo: lo showroom si trova in Via Montefiorino 10/E a Reggio Emilia. Contattaci per organizzare la visita e trovare la persona giusta ad accoglierti.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Quanto costa un progetto?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>Ogni progetto è su misura, quindi anche il preventivo lo è: dipende da materiali, dimensioni e finiture. Raccontaci cosa hai in mente e prepariamo una proposta dedicata, senza impegno.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Come si parte?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>Con un briefing: ci racconti le tue idee tramite il modulo, al telefono o su WhatsApp, e capiamo insieme cosa vuoi realizzare. Poi progettiamo, realizziamo e ti consegniamo uno spazio finito, pronto da vivere.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__floats" aria-hidden="true">
+        <img class="cta__float cta__float--1" data-float="-60" src="assets/img/gallery/gallery-4.webp" alt="" width="480" height="515" loading="lazy">
+        <img class="cta__float cta__float--2" data-float="80" src="assets/img/gallery/gallery-11.webp" alt="" width="480" height="515" loading="lazy">
+        <img class="cta__float cta__float--3" data-float="-120" src="assets/img/gallery/gallery-5.webp" alt="" width="480" height="515" loading="lazy">
+      </div>
+      <div class="container cta__inner">
+        <p class="eyebrow eyebrow--light" data-fade>Il tuo prossimo spazio</p>
+        <h2 class="cta__title" id="cta-title" data-split>Diamo forma alla casa che hai sempre immaginato.</h2>
+        <a class="cta__circle" href="#contatti" data-magnetic="0.5" data-track="cta_band" aria-label="Richiedi un preventivo">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circle-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <text><textPath href="#circle-path">Richiedi un preventivo · Senza impegno · IW Home · </textPath></text>
+          </svg>
+          <span class="cta__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -316,33 +495,33 @@
     <section class="section contact" id="contatti" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__info">
-          <p class="eyebrow eyebrow--light" data-reveal>Contatti</p>
-          <h2 class="h2" id="contact-title" data-reveal style="--d:.08s">Inviaci la tua richiesta.</h2>
-          <p class="lead lead--light" data-reveal style="--d:.16s">
+          <p class="eyebrow eyebrow--light" data-fade>Contatti</p>
+          <h2 class="h2" id="contact-title" data-split>Inviaci la tua richiesta.</h2>
+          <p class="lead lead--light" data-fade>
             Hai un'idea o un progetto in mente? Saremo felici di parlarne insieme e trovare la soluzione perfetta per te.
           </p>
 
           <ul class="contact__list" role="list">
-            <li data-reveal style="--d:.2s">
+            <li data-fade>
               <span class="contact__label">Telefono</span>
-              <a href="tel:+393402921052">+39 340 292 1052</a>
+              <a href="tel:+393402921052" data-track="contact_phone">+39 340 292 1052</a>
             </li>
-            <li data-reveal style="--d:.26s">
+            <li data-fade>
               <span class="contact__label">Email</span>
-              <a href="mailto:info@iwhome.it">info@iwhome.it</a>
+              <a href="mailto:info@iwhome.it" data-track="contact_email">info@iwhome.it</a>
             </li>
-            <li data-reveal style="--d:.32s">
+            <li data-fade>
               <span class="contact__label">Showroom</span>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Montefiorino+10%2FE+Reggio+Emilia" target="_blank" rel="noopener">Via Montefiorino 10/E, Reggio Emilia</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Montefiorino+10%2FE+Reggio+Emilia" target="_blank" rel="noopener" data-track="contact_directions">Via Montefiorino 10/E, Reggio Emilia</a>
             </li>
           </ul>
 
-          <div class="contact__quick" data-reveal style="--d:.38s">
-            <a class="btn btn--light" href="https://wa.me/393402921052?text=Ciao%20IW%20Home%2C%20vorrei%20informazioni%20per%20un%20progetto." target="_blank" rel="noopener">Scrivici su WhatsApp</a>
-            <a class="btn btn--ghost-light" href="tel:+393402921052">Chiama ora</a>
+          <div class="contact__quick" data-fade>
+            <a class="btn btn--light" href="https://wa.me/393402921052?text=Ciao%20IW%20Home%2C%20vorrei%20informazioni%20per%20un%20progetto." target="_blank" rel="noopener" data-magnetic data-track="contact_whatsapp">Scrivici su WhatsApp</a>
+            <a class="btn btn--ghost-light" href="tel:+393402921052" data-magnetic data-track="contact_call">Chiama ora</a>
           </div>
 
-          <div class="map" data-reveal style="--d:.44s">
+          <div class="map" data-fade>
             <button class="map__load" type="button" data-map="https://www.google.com/maps?q=Via%20Montefiorino%2010%2FE%2C%20Reggio%20Emilia&amp;output=embed">
               <span class="map__pin" aria-hidden="true"></span>
               <span><strong>Mostra la mappa</strong><small>Caricando la mappa accetti i cookie di Google Maps.</small></span>
@@ -350,42 +529,39 @@
           </div>
         </div>
 
-        <form class="form" id="contact-form" novalidate data-reveal style="--d:.1s" data-endpoint="" data-recipient="info@iwhome.it">
+        <form class="form" id="contact-form" novalidate data-endpoint="" data-recipient="info@iwhome.it">
           <h3 class="form__title">Richiedi un preventivo</h3>
-          <p class="form__sub">Rispondiamo il prima possibile. I campi con * sono obbligatori.</p>
+          <p class="form__sub">Bastano due minuti. Richiesta senza impegno.</p>
+
+          <fieldset class="chips">
+            <legend>Di cosa hai bisogno?</legend>
+            <label><input type="radio" name="ambito" value="Infissi su misura" checked><span>Infissi</span></label>
+            <label><input type="radio" name="ambito" value="Arredobagno"><span>Bagno</span></label>
+            <label><input type="radio" name="ambito" value="Pavimenti e rivestimenti"><span>Pavimenti</span></label>
+            <label><input type="radio" name="ambito" value="Porte interne"><span>Porte</span></label>
+            <label><input type="radio" name="ambito" value="Arredamento su misura"><span>Arredamento</span></label>
+            <label><input type="radio" name="ambito" value="Progetto completo"><span>Progetto completo</span></label>
+          </fieldset>
 
           <div class="form__row">
             <div class="field">
+              <input id="f-name" name="nome" type="text" autocomplete="name" placeholder=" " required>
               <label for="f-name">Nome e cognome *</label>
-              <input id="f-name" name="nome" type="text" autocomplete="name" required>
             </div>
             <div class="field">
+              <input id="f-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder=" ">
               <label for="f-phone">Telefono</label>
-              <input id="f-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
             </div>
           </div>
 
           <div class="field">
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required>
             <label for="f-email">Email *</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
           </div>
 
           <div class="field">
-            <label for="f-topic">Di cosa hai bisogno?</label>
-            <select id="f-topic" name="ambito">
-              <option value="Infissi su misura">Infissi su misura</option>
-              <option value="Arredobagno">Arredobagno</option>
-              <option value="Pavimenti e rivestimenti">Pavimenti e rivestimenti</option>
-              <option value="Porte interne">Porte interne</option>
-              <option value="Arredamento su misura">Arredamento su misura</option>
-              <option value="Progetto completo">Progetto completo</option>
-              <option value="Altro">Altro</option>
-            </select>
-          </div>
-
-          <div class="field">
+            <textarea id="f-msg" name="messaggio" rows="4" placeholder=" " required></textarea>
             <label for="f-msg">Raccontaci il tuo progetto *</label>
-            <textarea id="f-msg" name="messaggio" rows="5" required></textarea>
           </div>
 
           <label class="check">
@@ -393,7 +569,8 @@
             <span>Ho letto l'<a href="https://iwhome.it/privacy-policy/" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
           </label>
 
-          <button class="btn btn--dark btn--block" type="submit">Invia richiesta <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn--dark btn--block btn--lg" type="submit" data-track="form_submit">Invia la richiesta <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <p class="form__trust"><span aria-hidden="true">✓</span> Senza impegno &nbsp;·&nbsp; <span aria-hidden="true">✓</span> Dati riservati &nbsp;·&nbsp; <span aria-hidden="true">✓</span> Progetto su misura</p>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -402,50 +579,64 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="assets/img/logo-cream.png" alt="IW Home Showroom" width="320" height="321" loading="lazy">
-        <p>Un equilibrio perfetto tra creatività e praticità. IW Home è il tuo partner per dare vita alla casa che hai sempre immaginato.</p>
+    <div class="footer__content">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <img src="assets/img/logo-cream.png" alt="IW Home Showroom" width="320" height="321" loading="lazy">
+          <p>Un equilibrio perfetto tra creatività e praticità. IW Home è il tuo partner per dare vita alla casa che hai sempre immaginato.</p>
+        </div>
+        <nav class="footer__col" aria-label="Link rapidi">
+          <h4>Esplora</h4>
+          <ul role="list">
+            <li><a class="roll" href="#chi-siamo"><span data-text="Chi siamo">Chi siamo</span></a></li>
+            <li><a class="roll" href="#servizi"><span data-text="Servizi">Servizi</span></a></li>
+            <li><a class="roll" href="#showroom"><span data-text="Showroom">Showroom</span></a></li>
+            <li><a class="roll" href="#faq"><span data-text="FAQ">FAQ</span></a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <h4>Contatti</h4>
+          <ul role="list">
+            <li><a class="roll" href="tel:+393402921052"><span data-text="+39 340 292 1052">+39 340 292 1052</span></a></li>
+            <li><a class="roll" href="mailto:info@iwhome.it"><span data-text="info@iwhome.it">info@iwhome.it</span></a></li>
+            <li>Via Montefiorino 10/E<br>Reggio Emilia</li>
+          </ul>
+        </div>
       </div>
-      <nav class="footer__col" aria-label="Link rapidi">
-        <h4>Esplora</h4>
+      <div class="container footer__bottom">
+        <p>© <span data-year>2026</span> IW Home — Tutti i diritti riservati.</p>
         <ul role="list">
-          <li><a href="#chi-siamo">Chi siamo</a></li>
-          <li><a href="#servizi">Servizi</a></li>
-          <li><a href="#showroom">Showroom</a></li>
-          <li><a href="#contatti">Contatti</a></li>
-        </ul>
-      </nav>
-      <div class="footer__col">
-        <h4>Contatti</h4>
-        <ul role="list">
-          <li><a href="tel:+393402921052">+39 340 292 1052</a></li>
-          <li><a href="mailto:info@iwhome.it">info@iwhome.it</a></li>
-          <li>Via Montefiorino 10/E<br>Reggio Emilia</li>
+          <li><a href="https://iwhome.it/privacy-policy/" target="_blank" rel="noopener">Privacy</a></li>
+          <li><a href="https://iwhome.it/cookie/" target="_blank" rel="noopener">Cookie</a></li>
+          <li><a href="#top" class="to-top">Torna su ↑</a></li>
         </ul>
       </div>
-    </div>
-    <div class="container footer__bottom">
-      <p>© <span data-year>2026</span> IW Home — Tutti i diritti riservati.</p>
-      <ul role="list">
-        <li><a href="https://iwhome.it/privacy-policy/" target="_blank" rel="noopener">Privacy</a></li>
-        <li><a href="https://iwhome.it/cookie/" target="_blank" rel="noopener">Cookie</a></li>
-      </ul>
     </div>
     <p class="footer__mega" aria-hidden="true">IW Home</p>
   </footer>
+
+  <!-- ============ MOBILE ACTION BAR ============ -->
+  <nav class="mbar" aria-label="Contatto rapido">
+    <a href="tel:+393402921052" data-track="mbar_call">Chiama</a>
+    <a href="https://wa.me/393402921052?text=Ciao%20IW%20Home%2C%20vorrei%20informazioni%20per%20un%20progetto." target="_blank" rel="noopener" data-track="mbar_whatsapp">WhatsApp</a>
+    <a class="mbar__primary" href="#contatti" data-track="mbar_quote">Preventivo</a>
+  </nav>
 
   <!-- ============ LIGHTBOX ============ -->
   <dialog class="lightbox" aria-label="Galleria showroom">
     <button class="lightbox__close" type="button" aria-label="Chiudi">×</button>
     <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Immagine precedente">←</button>
     <figure>
-      <img src="" alt="">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
       <figcaption></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Immagine successiva">→</button>
   </dialog>
 
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
