@@ -166,7 +166,7 @@
     mapBtn.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = mapBtn.dataset.map;
-      iframe.title = 'Mappa: IW Home, Via Montefiorino 10/E, Reggio Emilia';
+      iframe.title = "Mappa: IW Home, Via Emilia All'Angelo, 22/F, 42124 Reggio nell'Emilia RE";
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
       mapBtn.replaceWith(iframe);
