@@ -13,18 +13,31 @@ Nuova landing one-page per **IW Home** (showroom di Reggio Emilia — *Materiali
 
 ## Animazioni e interazioni
 
+**Tutto il sito è in dark mode** (stessi colori, font e logo del brand). Il form "Richiedi un preventivo"
+è scuro ad alto contrasto, con campi, etichette ed errori sempre leggibili.
+
+**Header flottante**: barra compatta a pillola, sempre visibile, che si stringe leggermente allo scroll e
+evidenzia la sezione in cui ti trovi. Su mobile il menu si apre come pannello sotto la barra.
+
+**Forma che accompagna lo scroll**: una sfera con orbite (in stile SaaS) parte dalla hero e scende con
+l'utente fino al footer, spostandosi da un lato all'altro della pagina; ruota in loop e "fluttua".
+
 **Hero in stile SaaS, sempre "viva"**: luce di sfondo che respira, riflesso sul badge indirizzo e
 un'anteprima dello showroom in una finestra "prodotto" con animazioni in loop (foto che si alternano
 con zoom lento ed etichetta aggiornata, card "Il tuo progetto" che completa i passaggi
 Briefing → Sviluppo → Consegna e ricomincia). I loop si fermano quando la hero non è visibile.
 
-Resto del sito (stile editoriale): smooth scroll · pulsanti magnetici (desktop) · titoli rivelati
-riga per riga · parallax delle immagini allo scroll · marquee guidato dalla velocità di scroll ·
-manifesto che si illumina parola per parola · card servizi impilate (desktop) · galleria showroom
-orizzontale bloccata allo scroll (desktop) e a scorrimento su mobile · linea del processo disegnata
-dallo scroll · FAQ animate · badge rotante nella CTA finale · footer con wordmark animato · barra
-contatti fissa su mobile. Nessun preloader e nessun cursore personalizzato: la pagina è subito
-utilizzabile. Tutte le card sono dritte e allineate (nessuna rotazione o inclinazione).
+Resto del sito: smooth scroll (desktop) · pulsanti magnetici · luce che segue il mouse sulle card ·
+icone che si disegnano · titoli rivelati riga per riga · parallax di immagini e numeri del processo ·
+marquee guidato dalla velocità di scroll · manifesto che si illumina parola per parola · card servizi
+impilate (desktop) · galleria showroom orizzontale bloccata allo scroll (desktop) · linea del processo
+disegnata dallo scroll con punti che pulsano · FAQ animate · badge rotante nella CTA finale · footer con
+wordmark "IW HOME" in grassetto che sale lettera per lettera · barra contatti fissa su mobile.
+Nessun preloader e nessun cursore personalizzato. Tutte le card sono dritte e allineate.
+
+**Performance**: le foto secondarie della hero si caricano dopo la pagina; i loop si fermano quando non
+sono visibili; animazioni solo su proprietà GPU. Sui dispositivi deboli o con "risparmio dati" si attiva
+automaticamente una modalità leggera (scroll nativo, niente sfocature, orb senza rotazioni).
 
 Accessibilità: con *riduci movimento* attivo nel sistema operativo tutte le animazioni vengono
 disattivate; senza JavaScript il sito resta completamente leggibile.
