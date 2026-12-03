@@ -13,12 +13,18 @@ Nuova landing one-page per **IW Home** (showroom di Reggio Emilia — *Materiali
 
 ## Animazioni e interazioni
 
-Preloader con contatore · smooth scroll · cursore personalizzato (desktop) · pulsanti magnetici ·
-titoli animati lettera per lettera e riga per riga · parallax al movimento del mouse nella hero ·
-parallax delle immagini allo scroll · marquee guidato dalla velocità di scroll · manifesto che si
-illumina parola per parola · card servizi impilate (desktop) · galleria showroom orizzontale bloccata
-allo scroll (desktop) e a scorrimento su mobile · linea del processo disegnata dallo scroll ·
-FAQ animate · badge rotante nella CTA finale · footer con wordmark animato · barra contatti fissa su mobile.
+**Hero in stile SaaS, sempre "viva"**: luce di sfondo che respira, riflesso sul badge indirizzo e
+un'anteprima dello showroom in una finestra "prodotto" con animazioni in loop (foto che si alternano
+con zoom lento ed etichetta aggiornata, card "Il tuo progetto" che completa i passaggi
+Briefing → Sviluppo → Consegna e ricomincia). I loop si fermano quando la hero non è visibile.
+
+Resto del sito (stile editoriale): smooth scroll · pulsanti magnetici (desktop) · titoli rivelati
+riga per riga · parallax delle immagini allo scroll · marquee guidato dalla velocità di scroll ·
+manifesto che si illumina parola per parola · card servizi impilate (desktop) · galleria showroom
+orizzontale bloccata allo scroll (desktop) e a scorrimento su mobile · linea del processo disegnata
+dallo scroll · FAQ animate · badge rotante nella CTA finale · footer con wordmark animato · barra
+contatti fissa su mobile. Nessun preloader e nessun cursore personalizzato: la pagina è subito
+utilizzabile. Tutte le card sono dritte e allineate (nessuna rotazione o inclinazione).
 
 Accessibilità: con *riduci movimento* attivo nel sistema operativo tutte le animazioni vengono
 disattivate; senza JavaScript il sito resta completamente leggibile.

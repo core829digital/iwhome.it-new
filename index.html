@@ -26,17 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/photos/img1-g.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/photos/img1-g-640.webp" imagesrcset="assets/img/photos/img1-g-640.webp 640w, assets/img/photos/img1-g.webp 1024w" imagesizes="(max-width: 700px) 50vw, 34vw" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>
-    (function (d) {
-      d.classList.add('js');
-      var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var seen = false;
-      try { seen = sessionStorage.getItem('iw-intro') === '1'; } catch (e) {}
-      if (!rm && !seen) d.classList.add('has-intro');
-    })(document.documentElement);
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
   {
@@ -78,23 +70,6 @@
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
-  <!-- ============ PRELOADER ============ -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <img class="loader__logo" src="assets/img/icon.png" alt="" width="256" height="256">
-      <div class="loader__meta">
-        <span class="loader__word">Materiali</span>
-        <span class="loader__word">Design</span>
-        <span class="loader__word">Casa</span>
-      </div>
-      <span class="loader__count">0</span>
-    </div>
-    <span class="loader__bar"></span>
-  </div>
-
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="top">
@@ -125,59 +100,76 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__grid">
+      <div class="hero__bg" aria-hidden="true"><span class="hero__glow"></span></div>
+      <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow eyebrow--light hero__eyebrow">Showroom · Reggio Emilia</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="hero__line">Materiali.</span>
-            <span class="hero__line">Design.</span>
-            <span class="hero__line accent">Casa.</span>
-          </h1>
-          <p class="hero__lead">
-            Infissi su misura e arredamento per la casa. Tu ci dici come vuoi vivere i tuoi spazi,
-            noi li trasformiamo in realtà: dal primo schizzo al montaggio finale.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--light btn--lg" href="#contatti" data-magnetic data-track="cta_hero">Richiedi un preventivo <span class="btn__arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost-light btn--lg" href="#showroom" data-magnetic>Scopri lo showroom</a>
-          </div>
-          <div class="hero__proof">
-            <div class="rating">
-              <img src="assets/img/avatar.png" alt="" width="180" height="55">
-              <div>
-                <div class="stars" aria-hidden="true">★★★★<span class="stars__half">★</span></div>
-                <p><strong>4.5/5</strong> · Approvato dai clienti</p>
-              </div>
-            </div>
-            <span class="hero__sep" aria-hidden="true"></span>
-            <p class="hero__note"><strong>2K+</strong> progetti sviluppati</p>
-          </div>
+        <a class="hero__pill" href="#contatti" data-track="cta_hero_pill">
+          <span class="hero__pill-tag">Showroom</span>
+          <span class="hero__pill-text"><span class="hero__pill-pre">Vieni a trovarci in </span>Via Montefiorino 10/E</span>
+          <span class="hero__pill-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__word"><span>Materiali.</span></span>
+          <span class="hero__word"><span>Design.</span></span>
+          <span class="hero__word accent"><span>Casa.</span></span>
+        </h1>
+
+        <p class="hero__lead">Infissi su misura e arredamento per la casa a Reggio Emilia. Dalla scelta dei materiali al montaggio finale, un unico partner per tutto il progetto.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light btn--lg" href="#contatti" data-magnetic data-track="cta_hero">Richiedi un preventivo <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost-light btn--lg" href="#showroom" data-magnetic>Scopri lo showroom</a>
         </div>
 
-        <div class="hero__media">
-          <div class="hero__layer" data-depth="0.6">
-            <figure class="hero__img hero__img--main">
-              <img src="assets/img/photos/img1-g.webp" srcset="assets/img/photos/img1-g-640.webp 640w, assets/img/photos/img1-g.webp 1024w" sizes="(max-width: 900px) 92vw, 42vw" alt="Ambiente bagno nello showroom IW Home con specchio tondo e lavabo sospeso" width="1024" height="1024" fetchpriority="high">
-            </figure>
+        <ul class="hero__trust" role="list">
+          <li><span class="stars" aria-hidden="true">★★★★<span class="stars__half">★</span></span> <strong>4.5/5</strong> dai clienti</li>
+          <li><strong>2K+</strong> progetti sviluppati</li>
+          <li><strong>20+</strong> professionisti</li>
+        </ul>
+        </div>
+
+        <!-- Product-style preview: the showroom as a live dashboard -->
+        <div class="hero__frame">
+          <div class="frame__bar" aria-hidden="true">
+            <span class="frame__dots"><i></i><i></i><i></i></span>
+            <span class="frame__url">iwhome.it · Showroom Reggio Emilia</span>
+            <span class="frame__dots frame__dots--ghost"><i></i><i></i><i></i></span>
           </div>
-          <div class="hero__layer hero__layer--float" data-depth="1.4">
-            <figure class="hero__img hero__img--float">
-              <img src="assets/img/gallery/gallery-10.webp" alt="Facciata dello showroom IW Home illuminata di sera" width="480" height="515">
+          <div class="frame__grid">
+            <figure class="tile tile--a" data-cycle="0">
+              <img class="tile__img" data-label="Arredobagno" src="assets/img/photos/img1-g-640.webp" srcset="assets/img/photos/img1-g-640.webp 640w, assets/img/photos/img1-g.webp 1024w" sizes="(max-width: 700px) 50vw, 34vw" alt="Ambiente bagno nello showroom IW Home" width="1024" height="1024" fetchpriority="high">
+              <img class="tile__img" data-label="Vasche" src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding" width="480" height="515" decoding="async">
+              <img class="tile__img" data-label="Mobili bagno" src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno" width="480" height="515" decoding="async">
+              <figcaption class="tile__chip"><i aria-hidden="true"></i><span>Arredobagno</span></figcaption>
             </figure>
-          </div>
-          <div class="hero__layer hero__layer--badge" data-depth="2.2">
-            <div class="hero__badge">
-              <span class="hero__badge-dot" aria-hidden="true"></span>
-              <span class="hero__badge-txt">Showroom aperto a<br><strong>Reggio Emilia</strong></span>
+            <figure class="tile tile--b" data-cycle="1">
+              <img class="tile__img" data-label="Superfici" src="assets/img/photos/img2-g-640.webp" alt="Lastre in gres effetto pietra" width="640" height="640" decoding="async">
+              <img class="tile__img" data-label="Pavimenti" src="assets/img/gallery/gallery-4.webp" alt="Esposizione di pavimenti e rivestimenti" width="480" height="515" decoding="async">
+              <img class="tile__img" data-label="Porte" src="assets/img/gallery/gallery-6.webp" alt="Esposizione di porte interne" width="480" height="515" decoding="async">
+              <figcaption class="tile__chip"><i aria-hidden="true"></i><span>Superfici</span></figcaption>
+            </figure>
+            <figure class="tile tile--c" data-cycle="2">
+              <img class="tile__img" data-label="Infissi" src="assets/img/gallery/gallery-11.webp" alt="Infissi in legno e in colore scuro" width="480" height="515" decoding="async">
+              <img class="tile__img" data-label="Design" src="assets/img/photos/img3-g-640.webp" alt="Rubinetteria oro e lavabo in vetro" width="640" height="640" decoding="async">
+              <img class="tile__img" data-label="Lavabi" src="assets/img/gallery/gallery-5.webp" alt="Lavabo in vetro con rubinetteria oro" width="480" height="515" decoding="async">
+              <figcaption class="tile__chip"><i aria-hidden="true"></i><span>Infissi</span></figcaption>
+            </figure>
+            <div class="tile tile--ui" aria-hidden="true">
+              <div class="ui__head">
+                <span class="ui__title">Il tuo progetto</span>
+                <span class="ui__badge">Su misura</span>
+              </div>
+              <ol class="ui__steps">
+                <li class="ui__step"><span class="ui__check"></span><span class="ui__name">Briefing</span><span class="ui__bar"><i></i></span></li>
+                <li class="ui__step"><span class="ui__check"></span><span class="ui__name">Sviluppo</span><span class="ui__bar"><i></i></span></li>
+                <li class="ui__step"><span class="ui__check"></span><span class="ui__name">Consegna</span><span class="ui__bar"><i></i></span></li>
+              </ol>
+              <p class="ui__foot">Dal primo schizzo al montaggio finale</p>
             </div>
           </div>
         </div>
       </div>
-
-      <a class="scroll-cue" href="#manifesto" aria-label="Scorri verso il basso">
-        <span>Scroll</span><i aria-hidden="true"></i>
-      </a>
     </section>
 
     <!-- ============ MARQUEE ============ -->
@@ -196,11 +188,11 @@
         <p class="eyebrow">Il nostro approccio</p>
         <p class="manifesto__text">
           Tu ci dici come vuoi vivere
-          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-11.webp" alt="" width="480" height="515" loading="lazy"></span>
+          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-6.webp" alt="" width="480" height="515" loading="lazy"></span>
           i tuoi spazi, noi li trasformiamo in realtà. Ambienti che uniscono stile
           <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-5.webp" alt="" width="480" height="515" loading="lazy"></span>
           e comfort, pensati per durare nel tempo
-          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-9.webp" alt="" width="480" height="515" loading="lazy"></span>
+          <span class="pill" aria-hidden="true"><img src="assets/img/gallery/gallery-2.webp" alt="" width="480" height="515" loading="lazy"></span>
           e adattarsi al tuo modo di vivere.
         </p>
       </div>
@@ -210,8 +202,8 @@
     <section class="section about" id="chi-siamo" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__media" data-clip>
-          <img data-speed src="assets/img/photos/img2-g.webp" srcset="assets/img/photos/img2-g-640.webp 640w, assets/img/photos/img2-g.webp 1024w" sizes="(max-width: 900px) 92vw, 40vw" alt="Lastre in gres effetto pietra esposte nello showroom" width="1024" height="1024" loading="lazy">
-          <span class="about__tag">Dal primo schizzo al montaggio</span>
+          <img data-speed src="assets/img/gallery/gallery-10.webp" alt="Facciata dello showroom IW Home in Via Montefiorino a Reggio Emilia" width="480" height="515" loading="lazy">
+          <span class="about__tag">Via Montefiorino 10/E</span>
         </div>
 
         <div class="about__copy">
@@ -239,6 +231,10 @@
               <dt>Clienti</dt>
               <dd><span data-count="300">300</span>+</dd>
             </div>
+            <div class="stat" data-fade>
+              <dt>Valutazione clienti</dt>
+              <dd>4.5<small>/5</small></dd>
+            </div>
           </dl>
         </div>
       </div>
@@ -259,22 +255,22 @@
         </div>
 
         <ul class="values__grid" role="list">
-          <li class="value" data-tilt data-fade>
+          <li class="value" data-fade>
             <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40V20L24 7l18 13v20"/><path d="M18 40V27h12v13"/></svg>
             <h3>Dal progetto al montaggio</h3>
             <p>Scelta dei materiali, design, realizzazione e installazione: un unico interlocutore, dall'idea alle chiavi in mano.</p>
           </li>
-          <li class="value" data-tilt data-fade>
+          <li class="value" data-fade>
             <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L40 8"/><path d="M14 40H8v-6"/><path d="M18 30l4 4M24 24l4 4M30 18l4 4"/></svg>
             <h3>Davvero su misura</h3>
             <p>Progettiamo partendo da come vuoi vivere i tuoi spazi: soluzioni su misura in linea con il tuo stile.</p>
           </li>
-          <li class="value" data-tilt data-fade>
+          <li class="value" data-fade>
             <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="14" height="14"/><rect x="26" y="8" width="14" height="14"/><rect x="8" y="26" width="14" height="14"/><rect x="26" y="26" width="14" height="14"/></svg>
             <h3>Materiali che durano</h3>
             <p>Selezioniamo materiali resistenti e di qualità, curando ogni dettaglio per durata, bellezza e funzionalità.</p>
           </li>
-          <li class="value" data-tilt data-fade>
+          <li class="value" data-fade>
             <svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s14-12.5 14-24a14 14 0 1 0-28 0c0 11.5 14 24 14 24z"/><circle cx="24" cy="18" r="5"/></svg>
             <h3>Uno showroom da vivere</h3>
             <p>In Via Montefiorino a Reggio Emilia: ambienti reali per toccare con mano materiali e finiture prima di scegliere.</p>
@@ -309,7 +305,7 @@
               </ul>
               <a class="link-arrow" href="#contatti" data-track="cta_service_materiali">Parliamone <span aria-hidden="true">→</span></a>
             </div>
-            <figure class="stack__media" data-cursor="Contattaci">
+            <figure class="stack__media">
               <img data-speed src="assets/img/photos/img2-g.webp" alt="Lastre in gres effetto pietra" width="1024" height="1024" loading="lazy">
             </figure>
           </article>
@@ -369,17 +365,17 @@
         </div>
 
         <ul class="hscroll" role="list">
-          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-10.webp" alt="Ingresso dello showroom IW Home di sera" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Il nostro showroom</span></button></li>
-          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-1.webp" alt="Composizione bagno con sanitari color cipria e carta da parati botanica" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Arredobagno</span></button></li>
-          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding con parete verde stabilizzata" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Vasche</span></button></li>
-          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-4.webp" alt="Area esposizione pavimenti e rivestimenti" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Superfici</span></button></li>
-          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-5.webp" alt="Lavabo in vetro con rubinetteria oro" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Lavabi</span></button></li>
-          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno e specchio retroilluminato" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Mobili bagno</span></button></li>
-          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-6.webp" alt="Esposizione di porte interne" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Porte</span></button></li>
-          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-11.webp" alt="Infissi in legno e in colore scuro a confronto" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Infissi</span></button></li>
-          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-2.webp" alt="Scaffalature con complementi d'arredo e accessori" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Complementi</span></button></li>
-          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-7.webp" alt="Ambiente bagno con vasca e sanitari sospesi" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Ambienti</span></button></li>
-          <li class="hscroll__item"><button type="button" data-lightbox data-cursor="Apri"><span class="hscroll__img"><img src="assets/img/gallery/gallery-8.webp" alt="Vasca idromassaggio in esposizione" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Idromassaggio</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-10.webp" alt="Ingresso dello showroom IW Home di sera" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Il nostro showroom</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-1.webp" alt="Composizione bagno con sanitari color cipria e carta da parati botanica" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Arredobagno</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-3.webp" alt="Vasca freestanding con parete verde stabilizzata" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Vasche</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-4.webp" alt="Area esposizione pavimenti e rivestimenti" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Superfici</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-5.webp" alt="Lavabo in vetro con rubinetteria oro" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Lavabi</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-9.webp" alt="Mobile bagno con boiserie in legno e specchio retroilluminato" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Mobili bagno</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-6.webp" alt="Esposizione di porte interne" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Porte</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-11.webp" alt="Infissi in legno e in colore scuro a confronto" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Infissi</span></button></li>
+          <li class="hscroll__item hscroll__item--low"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-2.webp" alt="Scaffalature con complementi d'arredo e accessori" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Complementi</span></button></li>
+          <li class="hscroll__item hscroll__item--tall"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-7.webp" alt="Ambiente bagno con vasca e sanitari sospesi" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Ambienti</span></button></li>
+          <li class="hscroll__item"><button type="button" data-lightbox><span class="hscroll__img"><img src="assets/img/gallery/gallery-8.webp" alt="Vasca idromassaggio in esposizione" width="480" height="515" loading="lazy"></span><span class="hscroll__cap">Idromassaggio</span></button></li>
           <li class="hscroll__end">
             <p>Vuoi vederli dal vivo?</p>
             <a class="btn btn--dark btn--lg" href="#contatti" data-magnetic data-track="cta_showroom">Organizza una visita <span class="btn__arrow" aria-hidden="true">→</span></a>
