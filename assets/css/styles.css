@@ -128,15 +128,20 @@ main, .footer { position: relative; z-index: 1; }
   transition: color .45s var(--ease), border-color .3s, box-shadow .5s var(--ease);
   white-space: nowrap;
 }
-/* liquid fill on hover */
+/* hover fill: grows from the bottom centre and always covers the whole button, whatever its width */
 .btn::before {
-  content: ""; position: absolute; z-index: -1; left: 50%; top: 100%;
-  width: 140%; aspect-ratio: 1; border-radius: 50%;
+  content: ""; position: absolute; z-index: -1; inset: -1px;
+  border-radius: inherit;
   background: var(--fill);
-  transform: translate(-50%, 0) scale(.2);
-  transition: transform .7s var(--ease), top .7s var(--ease);
+  clip-path: circle(0% at 50% 100%);
+  transition: clip-path .6s var(--ease);
 }
-.btn:hover::before, .btn:focus-visible::before { top: -20%; transform: translate(-50%, 0) scale(1); }
+.btn:hover::before, .btn:focus-visible::before { clip-path: circle(125% at 50% 100%); }
+/* once covered, match the base colour too so no hairline of the original colour shows on the curved edge */
+.btn:hover, .btn:focus-visible {
+  background-color: var(--fill);
+  transition: color .45s var(--ease), border-color .3s, box-shadow .5s var(--ease), background-color .15s linear .4s;
+}
 .btn:hover { box-shadow: 0 18px 44px -18px rgba(169,186,184,.45); }
 .btn__arrow { display: inline-block; transition: transform .5s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(5px); }
