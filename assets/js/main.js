@@ -282,7 +282,6 @@
   fontsReady.then(() => {
     heroIn();
     heroLoops();
-    initOrb();
     initScroll();
     if (fine) initPointer();
     ST.refresh();
@@ -293,7 +292,6 @@
     showHero();
     gsap.timeline()
       .from('.header__inner', { y: -24, opacity: 0, duration: 1.1, clearProps: 'transform,opacity' }, 0)
-      .from('.orb', { opacity: 0, duration: 2.2, ease: 'power2.out', clearProps: 'opacity' }, 0)
       .from('.hero__pill', { y: 16, opacity: 0, duration: 1 }, 0.1)
       .from('.hero__word > span', { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.15)
       .from(['.hero__lead', '.hero__actions > *', '.hero__trust li'], { y: 22, opacity: 0, duration: 1.1, stagger: 0.06 }, 0.45)
@@ -369,33 +367,6 @@
       };
       gsap.delayedCall(1.8, () => whenOn(run));
     }
-  }
-
-  /* ---------- Orb: travels with the page from hero to footer ----------
-     Fixed layer, transform-only (GPU), scrubbed by the global scroll. */
-  function initOrb() {
-    const body = $('.orb__body');
-    if (!body) return;
-    const size = () => body.offsetWidth;
-    // [centre x, centre y] as viewport fractions, scale, opacity.
-    // Softer in the middle of the page (behind content), full at both ends.
-    const path = [
-      [0.5, 0.3, 1.35, 0.9],
-      [0.84, 0.55, 0.85, 0.6],
-      [0.15, 0.5, 0.75, 0.55],
-      [0.85, 0.45, 0.8, 0.55],
-      [0.13, 0.56, 0.72, 0.55],
-      [0.85, 0.5, 0.8, 0.6],
-      [0.5, 0.8, 1.1, 0.95],
-    ];
-    const px = (p) => () => window.innerWidth * p[0] - size() / 2;
-    const py = (p) => () => window.innerHeight * p[1] - size() / 2;
-    gsap.set(body, { x: px(path[0]), y: py(path[0]), scale: path[0][2], opacity: path[0][3] });
-    const tl = gsap.timeline({
-      defaults: { ease: 'sine.inOut', duration: 1 },
-      scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: lite ? true : 1.2, invalidateOnRefresh: true },
-    });
-    path.slice(1).forEach((p) => tl.to(body, { x: px(p), y: py(p), scale: p[2], opacity: p[3] }));
   }
 
   /* ---------- Pointer micro-interactions (desktop only) ---------- */

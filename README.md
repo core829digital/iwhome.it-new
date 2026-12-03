@@ -19,9 +19,6 @@ Nuova landing one-page per **IW Home** (showroom di Reggio Emilia — *Materiali
 **Header flottante**: barra compatta a pillola, sempre visibile, che si stringe leggermente allo scroll e
 evidenzia la sezione in cui ti trovi. Su mobile il menu si apre come pannello sotto la barra.
 
-**Forma che accompagna lo scroll**: una sfera con orbite (in stile SaaS) parte dalla hero e scende con
-l'utente fino al footer, spostandosi da un lato all'altro della pagina; ruota in loop e "fluttua".
-
 **Hero in stile SaaS, sempre "viva"**: luce di sfondo che respira, riflesso sul badge indirizzo e
 un'anteprima dello showroom in una finestra "prodotto" con animazioni in loop (foto che si alternano
 con zoom lento ed etichetta aggiornata, card "Il tuo progetto" che completa i passaggi
@@ -37,7 +34,7 @@ Nessun preloader e nessun cursore personalizzato. Tutte le card sono dritte e al
 
 **Performance**: le foto secondarie della hero si caricano dopo la pagina; i loop si fermano quando non
 sono visibili; animazioni solo su proprietà GPU. Sui dispositivi deboli o con "risparmio dati" si attiva
-automaticamente una modalità leggera (scroll nativo, niente sfocature, orb senza rotazioni).
+automaticamente una modalità leggera (scroll nativo, niente sfocature).
 
 Accessibilità: con *riduci movimento* attivo nel sistema operativo tutte le animazioni vengono
 disattivate; senza JavaScript il sito resta completamente leggibile.
